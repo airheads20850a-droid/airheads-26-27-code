@@ -29,9 +29,9 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h \
@@ -41,15 +41,15 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/lv_area.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_lru_rb.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_cache.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_header_cache.h \
  include/liblvgl/core/../draw/../misc/lv_color.h \
  include/liblvgl/core/../draw/../misc/lv_area.h \
@@ -142,39 +142,39 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../others/sysmon/lv_sysmon.h \
  include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
- C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
+ c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
  include/liblvgl/core/../stdlib/builtin/lv_tlsf.h \
  include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h \
  include/liblvgl/core/../stdlib/builtin/../../osal/lv_os.h \
@@ -663,7 +663,18 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/pros/motors.hpp include/pros/optical.hpp include/pros/optical.h \
  include/pros/rotation.hpp include/pros/rotation.h include/pros/rtos.hpp \
  include/pros/screen.hpp include/pros/screen.h include/pros/vision.hpp \
- include/pros/vision.h
+ include/pros/vision.h include/lemlib/api.hpp include/lemlib/pid.hpp \
+ include/lemlib/pose.hpp include/lemlib/util.hpp \
+ include/lemlib/chassis/chassis.hpp include/pros/imu.hpp \
+ include/lemlib/asset.hpp include/lemlib/chassis/trackingWheel.hpp \
+ include/pros/motor_group.hpp include/pros/adi.hpp \
+ include/pros/rotation.hpp include/lemlib/exitcondition.hpp \
+ include/lemlib/driveCurve.hpp include/lemlib/logger/logger.hpp \
+ include/fmt/core.h include/fmt/format.h include/fmt/core.h \
+ include/fmt/format-inl.h include/lemlib/logger/baseSink.hpp \
+ include/fmt/args.h include/lemlib/logger/message.hpp \
+ include/lemlib/logger/infoSink.hpp \
+ include/lemlib/logger/telemetrySink.hpp
 include/main.h:
 include/api.h:
 include/pros/adi.h:
@@ -707,9 +718,9 @@ include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h:
@@ -719,15 +730,15 @@ include/liblvgl/core/../draw/../misc/../font/../draw/../lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/lv_area.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_lru_rb.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_cache.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_header_cache.h:
 include/liblvgl/core/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/lv_area.h:
@@ -820,39 +831,39 @@ include/liblvgl/core/../osal/lv_os.h:
 include/liblvgl/core/../others/sysmon/lv_sysmon.h:
 include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
-C:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
+c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
 include/liblvgl/core/../stdlib/builtin/lv_tlsf.h:
 include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h:
 include/liblvgl/core/../stdlib/builtin/../../osal/lv_os.h:
@@ -1400,3 +1411,26 @@ include/pros/screen.hpp:
 include/pros/screen.h:
 include/pros/vision.hpp:
 include/pros/vision.h:
+include/lemlib/api.hpp:
+include/lemlib/pid.hpp:
+include/lemlib/pose.hpp:
+include/lemlib/util.hpp:
+include/lemlib/chassis/chassis.hpp:
+include/pros/imu.hpp:
+include/lemlib/asset.hpp:
+include/lemlib/chassis/trackingWheel.hpp:
+include/pros/motor_group.hpp:
+include/pros/adi.hpp:
+include/pros/rotation.hpp:
+include/lemlib/exitcondition.hpp:
+include/lemlib/driveCurve.hpp:
+include/lemlib/logger/logger.hpp:
+include/fmt/core.h:
+include/fmt/format.h:
+include/fmt/core.h:
+include/fmt/format-inl.h:
+include/lemlib/logger/baseSink.hpp:
+include/fmt/args.h:
+include/lemlib/logger/message.hpp:
+include/lemlib/logger/infoSink.hpp:
+include/lemlib/logger/telemetrySink.hpp:
