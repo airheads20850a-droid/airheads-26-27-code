@@ -1,0 +1,259 @@
+#include "main.h"
+#include "lemlib/api.hpp" 
+#include "pros/misc.h"
+
+// === 底盘电机 ===
+pros::MotorGroup left_motors({-5, -8}); 
+pros::MotorGroup right_motors({6, 7}); 
+
+// === 升降系统电机 ===
+pros::Motor liftL(-10, pros::v5::MotorGears::green); 
+pros::Motor liftR(4, pros::v5::MotorGears::green); 
+
+// === 气动系统 ===
+pros::ADIDigitalOut piston_clamp('A'); 
+
+// === 传感器 ===
+pros::IMU inertial_sensor(21); 
+pros::Rotation sensor_turn(2);   
+pros::Rotation sensor_lift(3);   
+pros::Controller master(pros::E_CONTROLLER_MASTER);
+pros::Distance dist_front(11); 
+pros::Distance dist_right(12); 
+
+// === 底盘配置 ===
+lemlib::Drivetrain drivetrain(&left_motors, &right_motors, 11.4, lemlib::Omniwheel::NEW_325, 450, 2);
+lemlib::ControllerSettings lateral_controller(10, 0, 15, 0, 1, 100, 0, 0, 80);
+lemlib::ControllerSettings angular_controller(3, 0, 5, 0, 1, 100, 0, 0, 80);
+lemlib::OdomSensors sensors(nullptr, nullptr, nullptr, nullptr, &inertial_sensor);
+lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller, sensors);
+
+// ==========================================
+// === 任务函数区 ===
+// ==========================================
+
+void drive(void* param) {
+    while (true) {
+        int leftY = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+        int rightX = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        chassis.arcade(leftY, rightX*0.8);
+        pros::delay(20);
+    }
+}
+
+void mechanism_control(void* param) {
+    bool clamp_state = false; 
+    bool last_R2 = false;
+    uint32_t last_R2_time = 0;
+
+    while (true) {
+        uint32_t now = pros::millis();
+
+        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            liftL.move(127); liftR.move(127);
+        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+            liftL.move(-127); liftR.move(-127);
+        } else {
+            liftL.brake(); liftR.brake();
+        }
+
+        bool current_R2 = master.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+        if (current_R2 && !last_R2 && (now - last_R2_time > 200)) {
+            clamp_state = !clamp_state;
+            piston_clamp.set_value(clamp_state);
+            last_R2_time = now; 
+            master.rumble(".");    
+        }
+        last_R2 = current_R2;
+
+        pros::delay(20);
+    }
+}
+
+void initialize() {
+    left_motors.set_gearing({pros::MotorGears::blue, pros::MotorGears::blue});
+    right_motors.set_gearing({pros::MotorGears::blue, pros::MotorGears::blue});
+
+    liftL.tare_position();
+    liftR.tare_position();
+    liftL.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    liftR.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+    sensor_turn.reset_position();
+    sensor_lift.reset_position();
+    piston_clamp.set_value(false); 
+
+    master.clear();
+    pros::lcd::initialize();
+    chassis.calibrate();
+}
+
+void disabled() {}
+void competition_initialize() {}
+
+// ==========================================
+// === 战术动作库 ===
+// ==========================================
+
+// 降 Lift 并松开夹子得分 (利用传感器闭环)
+void openClaw() {
+    piston_clamp.set_value(true); 
+    pros::delay(400); 
+}
+
+// 升一点 Lift (准备移动)
+void liftUpALittle() {
+    liftL.move(127); liftR.move(127);
+    pros::delay(300); 
+    liftL.brake(); liftR.brake();
+}
+
+// 抓取动作
+void closeClaw() {
+    piston_clamp.set_value(false); 
+}
+
+// 去 Loader 并利用前向传感器抓球
+// 使用你的 M10 数据点 (19.4, 30.8)
+void goToLoaderAndGrab() {
+    // 1. 粗定位到 M10 记录的位置
+    chassis.moveToPoint(19.4, 30.8, 2000);
+    chassis.turnToHeading(46.0, 1000);
+    
+    // 2. 降 Lift
+    liftL.move(-127); liftR.move(-127);
+    
+    // 3. 用传感器微调靠近 Loader
+    chassis.tank(30, 30); // 慢速向前
+    uint32_t start_time = pros::millis();
+    while (pros::millis() - start_time < 1000) {
+        int d = dist_front.get();
+        if (d > 0 && d < 60) break; // 靠到 60mm 以内
+        pros::delay(10);
+    }
+    chassis.tank(0, 0);
+    liftL.brake(); liftR.brake();
+    
+    // 4. 物理重置坐标 (防止后续累积误差)
+    // 假设 Loader 前固定坐标，可根据实际情况微调 y 值
+    chassis.setPose(19.4, 30.8, 46.0); 
+    
+    closeClaw();
+}
+
+void lift_to(int degrees) {
+    liftL.move_absolute(degrees, 100);
+    liftR.move_absolute(degrees, 100);
+}
+
+// ==========================================
+// === Skills 自动主程序（基于你的真实数据） ===
+// ==========================================
+
+void autonomous() {
+    chassis.setPose(0, 0, 0); 
+    pros::delay(200); 
+
+    // Step 1: Toggle to red
+    chassis.tank(40, 40); pros::delay(500);       
+    chassis.tank(-60, -60); pros::delay(500); 
+    chassis.tank(40, 40); pros::delay(500); 
+    chassis.tank(-70, -70); pros::delay(500); 
+    chassis.tank(0, 0); 
+    chassis.setPose(0, 0, 0); 
+    pros::delay(200);
+
+    piston_clamp.set_value(false); // 夹紧预装
+    lift_to(100);
+
+    // Step 2: Score preload (使用 M5/M6)
+    chassis.moveToPoint(0, 12.0, 1500);
+    chassis.turnToHeading(92.3, 1000);
+    chassis.moveToPoint(16.7, 12, 1500,{.maxSpeed = 60});
+    chassis.waitUntilDone();
+    lift_to(0);
+    pros::delay(200);
+    openClaw();
+
+
+    // Step 3: Grab pin/cup on (2,2) (使用 M10)
+    // 退回到 (0,13)
+    chassis.moveToPoint(0, 12, 1000, {.forwards = false}); // 退后
+    lift_to(0);
+    chassis.turnToHeading(45, 1000);
+    chassis.moveToPoint(19.5, 30.0, 2000, {.maxSpeed = 40});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    closeClaw();
+    // 这里可以加前向传感器对准（因为 DistF=19mm 非常近）
+    pros::delay(600); 
+    lift_to(200); // 升起一点，准备移动
+/*
+    // Step 4: Do same for (1,1) (使用 M8/M9)
+    chassis.moveToPoint(0.1, 13.8, 2000);
+    chassis.turnToHeading(93.2, 1000);
+    openClaw();
+    chassis.moveToPoint(0.1, 6.0, 1000, {.forwards = false}); 
+
+    // Step 5-6: Matchload on (1,2) twice 
+    // 使用测得 M10 去拿球，M11 去得分
+    for (int i = 0; i < 2; i++) {
+        goToLoaderAndGrab(); // 去 M10
+        
+        // 去 Goal 得分 (M11)
+        chassis.moveToPoint(25.7, 36.7, 2000);
+        chassis.turnToHeading(46.3, 1000);
+        closeClaw();
+        chassis.moveToPoint(19.4, 30.8, 1000, {.forwards = false}); // 退回 M10
+    }
+
+    // Step 7-11: Do same for goal (2,1) (x5)
+    // 使用 M13 拿球，M14 得分
+    for (int i = 0; i < 5; i++) {
+        // 去 M13 拿球
+        chassis.moveToPoint(23.5, 18.9, 2000);
+        chassis.turnToHeading(183.3, 1000);
+        liftL.move(-127); liftR.move(-127); pros::delay(600); liftL.brake(); liftR.brake();
+        
+        // 使用前向传感器靠近 (M13 距离是 22mm)
+        chassis.tank(30, 30);
+        uint32_t start_time = pros::millis();
+        while (pros::millis() - start_time < 1000) {
+            int d = dist_front.get();
+            if (d > 0 && d < 40) break; 
+            pros::delay(10);
+        }
+        chassis.tank(0, 0);
+        closeClaw();
+        liftUpALittle();
+        
+        // 去 M14 得分
+        chassis.moveToPoint(24.4, 35.6, 2000);
+        chassis.turnToHeading(184.0, 1000);
+        openClaw();
+    }
+
+    // Step 12: Toggle to red
+    // Step 13: Finish in midfield
+    chassis.moveToPoint(0, 0, 3000); 
+*/
+    // 结束
+    chassis.tank(0, 0);
+    while(true) { pros::delay(20); }
+}
+
+void opcontrol() {
+    pros::Task drive_thread(drive);
+    pros::Task mech_thread(mechanism_control);
+    
+    while (true) {
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            drive_thread.suspend(); 
+            mech_thread.suspend(); 
+            autonomous();
+            drive_thread.resume();
+            mech_thread.resume();
+        }
+        pros::delay(20);
+    }
+}
