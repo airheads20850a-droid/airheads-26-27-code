@@ -85,7 +85,20 @@ void initialize() {
 
     master.clear();
     pros::lcd::initialize();
+
     chassis.calibrate();
+	new pros::Task([&]() {
+        while (true) {
+            pros::lcd::print(0, "X: %f", chassis.getPose().x);
+            pros::lcd::print(1, "Y: %f", chassis.getPose().y);
+            pros::lcd::print(2, "Theta: %f", chassis.getPose().theta);
+			pros::lcd::print(3, "Average Lift Position: %f", (liftL.get_position() + liftR.get_position()) / 2);
+			pros::lcd::print(4, "Drivetrain Temp: %f", (left_motors.get_temperature()+right_motors.get_temperature())/2);
+			pros::lcd::print(5, 	"Lift Temp: %f", (liftL.get_temperature()+liftR.get_temperature())/2);
+			pros::delay(50);
+			
+		}
+	});
 }
 
 void disabled() {}
@@ -117,7 +130,7 @@ void closeClaw() {
 // 使用你的 M10 数据点 (19.4, 30.8)
 void goToLoaderAndGrab() {
     // 1. 粗定位到 M10 记录的位置
-    chassis.moveToPoint(19.4, 30.8, 2000);
+    chassis.moveToPoint(62, 11.4, 2000);
     chassis.turnToHeading(46.0, 1000);
     
     // 2. 降 Lift
@@ -152,7 +165,8 @@ void lift_to(int degrees) {
 
 void autonomous() {
     chassis.setPose(0, 0, 0); 
-    pros::delay(200); 
+    liftL.tare_position();
+    liftR.tare_position();
 
     // Step 1: Toggle to red
     chassis.tank(40, 40); pros::delay(500);       
@@ -164,15 +178,15 @@ void autonomous() {
     pros::delay(200);
 
     piston_clamp.set_value(false); // 夹紧预装
-    lift_to(100);
+    lift_to(250);
 
     // Step 2: Score preload (使用 M5/M6)
-    chassis.moveToPoint(0, 12.0, 1500);
+    chassis.moveToPoint(0, 12, 1500);
     chassis.turnToHeading(92.3, 1000);
     chassis.moveToPoint(16.7, 12, 1500,{.maxSpeed = 60});
     chassis.waitUntilDone();
     lift_to(0);
-    pros::delay(200);
+    pros::delay(250);
     openClaw();
 
 
@@ -187,14 +201,37 @@ void autonomous() {
     closeClaw();
     // 这里可以加前向传感器对准（因为 DistF=19mm 非常近）
     pros::delay(600); 
-    lift_to(200); // 升起一点，准备移动
-/*
-    // Step 4: Do same for (1,1) (使用 M8/M9)
-    chassis.moveToPoint(0.1, 13.8, 2000);
-    chassis.turnToHeading(93.2, 1000);
-    openClaw();
-    chassis.moveToPoint(0.1, 6.0, 1000, {.forwards = false}); 
+    lift_to(600); // 升起一点，准备移动
 
+    // Step 4: Do same for (1,1) (使用 M8/M9)
+    chassis.moveToPoint(24.5, 36.5, 2000);
+    chassis.turnToHeading(180, 1000);
+    chassis.moveToPoint(25.5, 20.1, 2000, {.maxSpeed = 60});
+	chassis.waitUntilDone();
+	pros::delay(200);
+	openClaw();
+	lift_to(0); 
+
+	// get field object #2
+	chassis.moveToPoint(24.5, 36.5, 1000, {.forwards=false});
+	chassis.turnToHeading(135,1000);
+	chassis.moveToPoint(43, 18.8, 2000, {.maxSpeed=40});
+	chassis.waitUntilDone();
+	pros::delay(200);
+	closeClaw();
+	pros::delay(200);
+	lift_to(1200);
+
+	// score field object #2
+	chassis.moveToPoint(48.4, 11.4, 2000);
+	chassis.turnToHeading(270, 1000);
+	chassis.moveToPoint(32.7, 11.4, 1000, {.maxSpeed=60});
+	chassis.waitUntilDone();
+	pros::delay(200);
+	lift_to(700);
+	openClaw();
+
+/*
     // Step 5-6: Matchload on (1,2) twice 
     // 使用测得 M10 去拿球，M11 去得分
     for (int i = 0; i < 2; i++) {
@@ -203,7 +240,7 @@ void autonomous() {
         // 去 Goal 得分 (M11)
         chassis.moveToPoint(25.7, 36.7, 2000);
         chassis.turnToHeading(46.3, 1000);
-        closeClaw();
+        openClaw();
         chassis.moveToPoint(19.4, 30.8, 1000, {.forwards = false}); // 退回 M10
     }
 
