@@ -231,6 +231,8 @@ void autonomous() {
 	lift_to(700);
 	openClaw();
 
+	chassis.moveToPoint(63, 11.4, 1000, {.forwards=false});
+	lift_to(0);
 /*
     // Step 5-6: Matchload on (1,2) twice 
     // 使用测得 M10 去拿球，M11 去得分
