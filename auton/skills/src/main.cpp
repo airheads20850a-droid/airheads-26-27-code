@@ -1,5 +1,5 @@
+#include "lemlib/api.hpp" // IWYU pragma: keep
 #include "main.h"
-#include "lemlib/api.hpp" 
 #include "pros/misc.h"
 
 // === 底盘电机 ===
@@ -11,7 +11,7 @@ pros::Motor liftL(-10, pros::v5::MotorGears::green);
 pros::Motor liftR(4, pros::v5::MotorGears::green); 
 
 // === 气动系统 ===
-pros::ADIDigitalOut piston_clamp('A'); 
+pros::adi::DigitalOut piston_clamp('A'); 
 
 // === 传感器 ===
 pros::IMU inertial_sensor(21); 
@@ -126,15 +126,22 @@ void closeClaw() {
     piston_clamp.set_value(false); 
 }
 
+void lift_to(int degrees) {
+    liftL.move_absolute(degrees, 100);
+    liftR.move_absolute(degrees, 100);
+}
+
 // 去 Loader 并利用前向传感器抓球
 // 使用你的 M10 数据点 (19.4, 30.8)
 void goToLoaderAndGrab() {
-    // 1. 粗定位到 M10 记录的位置
-    chassis.moveToPoint(62, 11.4, 2000);
-    chassis.turnToHeading(46.0, 1000);
-    
-    // 2. 降 Lift
-    liftL.move(-127); liftR.move(-127);
+    // 1. 降 Lift
+    lift_to(0);
+
+    // 2. 粗定位到 M10 记录的位置
+    chassis.moveToPoint(62.7, 11.4, 2500, {.forwards = false});
+    chassis.waitUntilDone();
+    chassis.turnToHeading(180, 1000);
+    chassis.waitUntilDone();
     
     // 3. 用传感器微调靠近 Loader
     chassis.tank(30, 30); // 慢速向前
@@ -145,18 +152,12 @@ void goToLoaderAndGrab() {
         pros::delay(10);
     }
     chassis.tank(0, 0);
-    liftL.brake(); liftR.brake();
     
     // 4. 物理重置坐标 (防止后续累积误差)
     // 假设 Loader 前固定坐标，可根据实际情况微调 y 值
-    chassis.setPose(19.4, 30.8, 46.0); 
+    chassis.setPose(62.7, -3.6, 180); 
     
     closeClaw();
-}
-
-void lift_to(int degrees) {
-    liftL.move_absolute(degrees, 100);
-    liftR.move_absolute(degrees, 100);
 }
 
 // ==========================================
@@ -205,7 +206,7 @@ void autonomous() {
 
     // Step 4: Do same for (1,1) (使用 M8/M9)
     chassis.moveToPoint(24.5, 36.5, 2000);
-    chassis.turnToHeading(180, 1000);
+    chassis.turnToHeading(180, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(25.5, 20.1, 2000, {.maxSpeed = 60});
 	chassis.waitUntilDone();
 	pros::delay(200);
@@ -224,29 +225,31 @@ void autonomous() {
 
 	// score field object #2
 	chassis.moveToPoint(48.4, 11.4, 2000);
-	chassis.turnToHeading(270, 1000);
+	chassis.turnToHeading(270, 1000, {.maxSpeed = 60});
 	chassis.moveToPoint(32.7, 11.4, 1000, {.maxSpeed=60});
 	chassis.waitUntilDone();
 	pros::delay(200);
 	lift_to(700);
 	openClaw();
 
-	chassis.moveToPoint(63, 11.4, 1000, {.forwards=false});
-	lift_to(0);
-/*
     // Step 5-6: Matchload on (1,2) twice 
     // 使用测得 M10 去拿球，M11 去得分
-    for (int i = 0; i < 2; i++) {
+    for (int i = 1; i <= 2; i++) {
+
+        int scoring_height_deg = 1200 + 600*i;
+
         goToLoaderAndGrab(); // 去 M10
         
         // 去 Goal 得分 (M11)
-        chassis.moveToPoint(25.7, 36.7, 2000);
-        chassis.turnToHeading(46.3, 1000);
+        chassis.moveToPoint(62.7, 11.4, 1000, {.forwards = false});
+        lift_to(scoring_height_deg);
+        chassis.turnToHeading(270, 1000);
+        chassis.moveToPoint(32.7, 11.4, 2500, {.maxSpeed=60}); // 退回 M10
+        lift_to(scoring_height_deg - 500);
         openClaw();
-        chassis.moveToPoint(19.4, 30.8, 1000, {.forwards = false}); // 退回 M10
     }
 
-    // Step 7-11: Do same for goal (2,1) (x5)
+    /*// Step 7-11: Do same for goal (2,1) (x5)
     // 使用 M13 拿球，M14 得分
     for (int i = 0; i < 5; i++) {
         // 去 M13 拿球

@@ -4,20 +4,21 @@
       "name": "PROS Project",
       "includePath": [
         "${workspaceFolder}/**",
-        "c:\\Users\\maxwa\\airheads-26-27-code-1\\auton\\skills\\include"
+        "c:\\Users\\maxwa\\airheads-26-27-code-1\\auton\\skills\\include",
+        "c:\\Users\\whyi8\\Documents\\vex-vscode-projects\\26-27 code\\airheads-26-27-code\\auton\\skills\\include"
       ],
       "defines": [
         "_DEBUG",
         "UNICODE",
         "_UNICODE"
       ],
-      "compilerPath": "c:\\Users\\maxwa\\AppData\\Roaming\\Code\\User\\globalStorage\\sigbots.pros\\install\\pros-toolchain-windows\\usr\\bin\\arm-none-eabi-g++",
+      "compilerPath": "c:\\Users\\whyi8\\AppData\\Roaming\\Code\\User\\globalStorage\\sigbots.pros\\install\\pros-toolchain-windows\\usr\\bin\\arm-none-eabi-g++",
       "cStandard": "gnu11",
       "cppStandard": "gnu++20",
       "intelliSenseMode": "gcc-arm",
       "browse": {
         "path": [
-          "c:\\Users\\maxwa\\airheads-26-27-code-1\\auton\\skills"
+          "c:\\Users\\whyi8\\Documents\\vex-vscode-projects\\26-27 code\\airheads-26-27-code\\auton\\skills"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""

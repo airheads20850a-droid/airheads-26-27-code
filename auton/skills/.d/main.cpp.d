@@ -1,9 +1,24 @@
-bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
+bin/main.cpp.o: src/main.cpp include/lemlib/api.hpp \
+ include/lemlib/pid.hpp include/lemlib/pose.hpp include/lemlib/util.hpp \
+ include/lemlib/chassis/chassis.hpp include/pros/rtos.hpp \
+ include/pros/rtos.h include/pros/imu.hpp include/pros/device.hpp \
+ include/pros/misc.hpp include/pros/misc.h include/pros/imu.h \
+ include/lemlib/asset.hpp include/lemlib/chassis/trackingWheel.hpp \
+ include/pros/motors.hpp include/pros/abstract_motor.hpp \
+ include/pros/motors.h include/pros/rtos.hpp include/pros/motor_group.hpp \
+ include/pros/colors.hpp include/pros/adi.hpp include/pros/adi.h \
+ include/pros/rotation.hpp include/pros/rotation.h \
+ include/lemlib/exitcondition.hpp include/lemlib/driveCurve.hpp \
+ include/lemlib/logger/logger.hpp include/fmt/core.h include/fmt/format.h \
+ include/fmt/core.h include/fmt/format-inl.h \
+ include/lemlib/logger/baseSink.hpp include/fmt/args.h \
+ include/lemlib/logger/message.hpp include/lemlib/logger/infoSink.hpp \
+ include/lemlib/logger/telemetrySink.hpp include/main.h include/api.h \
  include/pros/adi.h include/pros/ai_vision.h include/pros/colors.h \
  include/pros/device.h include/pros/distance.h include/pros/error.h \
- include/pros/ext_adi.h include/pros/adi.h include/pros/adi.h \
- include/pros/gps.h include/pros/imu.h include/pros/link.h \
- include/pros/llemu.h include/liblvgl/llemu.h include/liblvgl/lvgl.h \
+ include/pros/ext_adi.h include/pros/adi.h include/pros/gps.h \
+ include/pros/imu.h include/pros/link.h include/pros/llemu.h \
+ include/liblvgl/llemu.h include/liblvgl/lvgl.h \
  include/liblvgl/lv_version.h include/liblvgl/lvgl_private.h \
  include/liblvgl/core/lv_global.h \
  include/liblvgl/core/../lv_conf_internal.h \
@@ -29,9 +44,9 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/../lv_conf_internal.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
+ include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/../misc/lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h \
@@ -41,15 +56,15 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/lv_area.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h \
+ include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os.h \
+ include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/../lv_conf_internal.h \
+ include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/../misc/lv_types.h \
+ include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os_none.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_lru_rb.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_cache.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
+ include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../lv_conf_internal.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_header_cache.h \
  include/liblvgl/core/../draw/../misc/lv_color.h \
  include/liblvgl/core/../draw/../misc/lv_area.h \
@@ -142,39 +157,41 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../others/sysmon/lv_sysmon.h \
  include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h \
- c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../lv_conf_internal.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_types.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_style.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_area.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_color.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_assert.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_tree.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_anim.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../display/lv_display.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_pos.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_scroll.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_bidi.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style_gen.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../core/lv_obj_style.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_draw.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_rect.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_label.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_image.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_line.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_arc.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_class.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_property.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_event.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/lv_indev.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/lv_group.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../lv_conf_internal.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../misc/lv_types.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../misc/lv_ll.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_area.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_timer.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_event.h \
+ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h \
  include/liblvgl/core/../stdlib/builtin/lv_tlsf.h \
  include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h \
  include/liblvgl/core/../stdlib/builtin/../../osal/lv_os.h \
@@ -651,30 +668,50 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/pros/error.h include/pros/rotation.h include/pros/rtos.h \
  include/pros/screen.h include/pros/colors.h include/pros/vision.h \
  include/pros/adi.hpp include/pros/ai_vision.hpp include/pros/ai_vision.h \
- include/pros/device.hpp include/pros/misc.hpp include/pros/misc.h \
- include/pros/rtos.hpp include/pros/rtos.h include/pros/colors.hpp \
- include/pros/device.hpp include/pros/distance.hpp \
- include/pros/distance.h include/pros/gps.hpp include/pros/gps.h \
- include/pros/imu.hpp include/pros/imu.h include/pros/link.hpp \
+ include/pros/colors.hpp include/pros/device.hpp \
+ include/pros/distance.hpp include/pros/distance.h include/pros/gps.hpp \
+ include/pros/gps.h include/pros/imu.hpp include/pros/link.hpp \
  include/pros/link.h include/pros/llemu.hpp include/liblvgl/llemu.hpp \
  include/pros/misc.hpp include/pros/motor_group.hpp \
- include/pros/abstract_motor.hpp include/pros/motors.h \
- include/pros/rtos.hpp include/pros/colors.hpp include/pros/motors.hpp \
  include/pros/motors.hpp include/pros/optical.hpp include/pros/optical.h \
- include/pros/rotation.hpp include/pros/rotation.h include/pros/rtos.hpp \
- include/pros/screen.hpp include/pros/screen.h include/pros/vision.hpp \
- include/pros/vision.h include/lemlib/api.hpp include/lemlib/pid.hpp \
- include/lemlib/pose.hpp include/lemlib/util.hpp \
- include/lemlib/chassis/chassis.hpp include/pros/imu.hpp \
- include/lemlib/asset.hpp include/lemlib/chassis/trackingWheel.hpp \
- include/pros/motor_group.hpp include/pros/adi.hpp \
- include/pros/rotation.hpp include/lemlib/exitcondition.hpp \
- include/lemlib/driveCurve.hpp include/lemlib/logger/logger.hpp \
- include/fmt/core.h include/fmt/format.h include/fmt/core.h \
- include/fmt/format-inl.h include/lemlib/logger/baseSink.hpp \
- include/fmt/args.h include/lemlib/logger/message.hpp \
- include/lemlib/logger/infoSink.hpp \
- include/lemlib/logger/telemetrySink.hpp
+ include/pros/rotation.hpp include/pros/rtos.hpp include/pros/screen.hpp \
+ include/pros/screen.h include/pros/vision.hpp include/pros/vision.h
+include/lemlib/api.hpp:
+include/lemlib/pid.hpp:
+include/lemlib/pose.hpp:
+include/lemlib/util.hpp:
+include/lemlib/chassis/chassis.hpp:
+include/pros/rtos.hpp:
+include/pros/rtos.h:
+include/pros/imu.hpp:
+include/pros/device.hpp:
+include/pros/misc.hpp:
+include/pros/misc.h:
+include/pros/imu.h:
+include/lemlib/asset.hpp:
+include/lemlib/chassis/trackingWheel.hpp:
+include/pros/motors.hpp:
+include/pros/abstract_motor.hpp:
+include/pros/motors.h:
+include/pros/rtos.hpp:
+include/pros/motor_group.hpp:
+include/pros/colors.hpp:
+include/pros/adi.hpp:
+include/pros/adi.h:
+include/pros/rotation.hpp:
+include/pros/rotation.h:
+include/lemlib/exitcondition.hpp:
+include/lemlib/driveCurve.hpp:
+include/lemlib/logger/logger.hpp:
+include/fmt/core.h:
+include/fmt/format.h:
+include/fmt/core.h:
+include/fmt/format-inl.h:
+include/lemlib/logger/baseSink.hpp:
+include/fmt/args.h:
+include/lemlib/logger/message.hpp:
+include/lemlib/logger/infoSink.hpp:
+include/lemlib/logger/telemetrySink.hpp:
 include/main.h:
 include/api.h:
 include/pros/adi.h:
@@ -684,7 +721,6 @@ include/pros/device.h:
 include/pros/distance.h:
 include/pros/error.h:
 include/pros/ext_adi.h:
-include/pros/adi.h:
 include/pros/adi.h:
 include/pros/gps.h:
 include/pros/imu.h:
@@ -718,9 +754,9 @@ include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/../lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
+include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/../misc/lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h:
@@ -730,15 +766,15 @@ include/liblvgl/core/../draw/../misc/../font/../draw/../lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/lv_area.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/osal/lv_os_none.h:
+include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os.h:
+include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/../lv_conf_internal.h:
+include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/../misc/lv_types.h:
+include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os_none.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_lru_rb.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_cache.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
+include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_image_header_cache.h:
 include/liblvgl/core/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/lv_area.h:
@@ -831,39 +867,41 @@ include/liblvgl/core/../osal/lv_os.h:
 include/liblvgl/core/../others/sysmon/lv_sysmon.h:
 include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/lv_conf_internal.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_types.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_style.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_color.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_assert.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_tree.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_anim.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/display/lv_display.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_pos.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_scroll.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_bidi.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style_gen.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_style.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_draw.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_rect.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_label.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_image.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_line.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/draw/lv_draw_arc.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_class.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_property.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_obj_event.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/indev/lv_indev.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_ll.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_area.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_timer.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/misc/lv_event.h:
-c:/Users/maxwa/airheads-26-27-code-1/auton/skills/include/liblvgl/core/lv_group.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../lv_conf_internal.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_types.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_style.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_area.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_color.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_assert.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_tree.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_anim.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../display/lv_display.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_pos.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_scroll.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_bidi.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style_gen.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../core/lv_obj_style.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_draw.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_rect.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_label.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_image.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_line.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../draw/lv_draw_arc.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_class.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_property.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_event.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/lv_indev.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/lv_group.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../lv_conf_internal.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../misc/lv_types.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../core/../misc/lv_ll.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_area.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_timer.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/../misc/lv_event.h:
+include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h:
 include/liblvgl/core/../stdlib/builtin/lv_tlsf.h:
 include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h:
 include/liblvgl/core/../stdlib/builtin/../../osal/lv_os.h:
@@ -1377,11 +1415,6 @@ include/pros/vision.h:
 include/pros/adi.hpp:
 include/pros/ai_vision.hpp:
 include/pros/ai_vision.h:
-include/pros/device.hpp:
-include/pros/misc.hpp:
-include/pros/misc.h:
-include/pros/rtos.hpp:
-include/pros/rtos.h:
 include/pros/colors.hpp:
 include/pros/device.hpp:
 include/pros/distance.hpp:
@@ -1389,48 +1422,18 @@ include/pros/distance.h:
 include/pros/gps.hpp:
 include/pros/gps.h:
 include/pros/imu.hpp:
-include/pros/imu.h:
 include/pros/link.hpp:
 include/pros/link.h:
 include/pros/llemu.hpp:
 include/liblvgl/llemu.hpp:
 include/pros/misc.hpp:
 include/pros/motor_group.hpp:
-include/pros/abstract_motor.hpp:
-include/pros/motors.h:
-include/pros/rtos.hpp:
-include/pros/colors.hpp:
-include/pros/motors.hpp:
 include/pros/motors.hpp:
 include/pros/optical.hpp:
 include/pros/optical.h:
 include/pros/rotation.hpp:
-include/pros/rotation.h:
 include/pros/rtos.hpp:
 include/pros/screen.hpp:
 include/pros/screen.h:
 include/pros/vision.hpp:
 include/pros/vision.h:
-include/lemlib/api.hpp:
-include/lemlib/pid.hpp:
-include/lemlib/pose.hpp:
-include/lemlib/util.hpp:
-include/lemlib/chassis/chassis.hpp:
-include/pros/imu.hpp:
-include/lemlib/asset.hpp:
-include/lemlib/chassis/trackingWheel.hpp:
-include/pros/motor_group.hpp:
-include/pros/adi.hpp:
-include/pros/rotation.hpp:
-include/lemlib/exitcondition.hpp:
-include/lemlib/driveCurve.hpp:
-include/lemlib/logger/logger.hpp:
-include/fmt/core.h:
-include/fmt/format.h:
-include/fmt/core.h:
-include/fmt/format-inl.h:
-include/lemlib/logger/baseSink.hpp:
-include/fmt/args.h:
-include/lemlib/logger/message.hpp:
-include/lemlib/logger/infoSink.hpp:
-include/lemlib/logger/telemetrySink.hpp:

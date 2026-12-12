@@ -1,6 +1,5 @@
 #include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
-#
 
 pros::MotorGroup left_motors({-4, -7, -16});
 pros::MotorGroup right_motors({1, 15, 6});
