@@ -136,7 +136,7 @@ void lift_to(int degrees) {
 // 使用你的 M10 数据点 (19.4, 30.8)
 void goToLoaderAndGrab() {
     // 1. 降 Lift
-    lift_to(-100);
+    lift_to(-50);
 
     // 2. 粗定位到 M10 记录的位置
     chassis.moveToPoint(62.7, 11.4, 2500, {.forwards = false, .maxSpeed = 40});
@@ -188,7 +188,7 @@ void autonomous() {
     chassis.turnToHeading(92.3, 1000);
     chassis.moveToPoint(17.5, 12, 1500,{.maxSpeed = 60});
     chassis.waitUntilDone();
-    lift_to(-100);
+    lift_to(-50);
     pros::delay(250);
     openClaw();
 
@@ -196,7 +196,7 @@ void autonomous() {
     // Step 3: Grab pin/cup on (2,2) (使用 M10)
     // 退回到 (0,13)
     chassis.moveToPoint(0, 12, 1000, {.forwards = false}); // 退后
-    lift_to(-100);
+    lift_to(-50);
     chassis.turnToPoint(19.5, 30.0, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(19.5, 30.0, 2000, {.maxSpeed = 40});
     chassis.waitUntilDone();
@@ -211,7 +211,7 @@ void autonomous() {
     chassis.turnToHeading(180, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(24.5, 20.1, 2000, {.maxSpeed = 60});
 	chassis.waitUntilDone();
-    lift_to(-100);
+    lift_to(-50);
 	pros::delay(200);
 	openClaw();
     
