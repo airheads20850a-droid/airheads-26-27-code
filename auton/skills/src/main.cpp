@@ -9,14 +9,14 @@ pros::MotorGroup right_motors({6, 7});
 // === 升降系统电机 ===
 pros::Motor liftL(-10, pros::v5::MotorGears::green); 
 pros::Motor liftR(4, pros::v5::MotorGears::green); 
+pros::Motor liftM(3, pros::v5::MotorGears::green);
 
 // === 气动系统 ===
 pros::adi::DigitalOut piston_clamp('A'); 
 
 // === 传感器 ===
 pros::IMU inertial_sensor(21); 
-pros::Rotation sensor_turn(2);   
-pros::Rotation sensor_lift(3);   
+pros::Rotation sensor_turn(2);    
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 pros::Distance dist_front(11); 
 pros::Distance dist_right(12); 
@@ -43,28 +43,28 @@ void drive(void* param) {
 
 void mechanism_control(void* param) {
     bool clamp_state = false; 
-    bool last_R2 = false;
-    uint32_t last_R2_time = 0;
+    bool last_R1 = false;
+    uint32_t last_R1_time = 0;
 
     while (true) {
         uint32_t now = pros::millis();
 
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            liftL.move(127); liftR.move(127);
+            liftL.move(127); liftR.move(127); liftM.move(127);
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            liftL.move(-127); liftR.move(-127);
+            liftL.move(-127); liftR.move(-127); liftM.move(-127);
         } else {
-            liftL.brake(); liftR.brake();
+            liftL.brake(); liftR.brake(); liftM.brake();
         }
 
-        bool current_R2 = master.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
-        if (current_R2 && !last_R2 && (now - last_R2_time > 200)) {
+        bool current_R1 = master.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+        if (current_R1 && !last_R1 && (now - last_R1_time > 200)) {
             clamp_state = !clamp_state;
             piston_clamp.set_value(clamp_state);
-            last_R2_time = now; 
+            last_R1_time = now; 
             master.rumble(".");    
         }
-        last_R2 = current_R2;
+        last_R1 = current_R1;
 
         pros::delay(20);
     }
@@ -76,11 +76,12 @@ void initialize() {
 
     liftL.tare_position();
     liftR.tare_position();
+    liftM.tare_position();
     liftL.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     liftR.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    liftM.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
     sensor_turn.reset_position();
-    sensor_lift.reset_position();
     piston_clamp.set_value(false); 
 
     master.clear();
@@ -111,7 +112,6 @@ void competition_initialize() {}
 // 降 Lift 并松开夹子得分 (利用传感器闭环)
 void openClaw() {
     piston_clamp.set_value(true); 
-    pros::delay(400); 
 }
 
 // 升一点 Lift (准备移动)
@@ -129,18 +129,19 @@ void closeClaw() {
 void lift_to(int degrees) {
     liftL.move_absolute(degrees, 100);
     liftR.move_absolute(degrees, 100);
+    liftM.move_absolute(degrees, 100);
 }
 
 // 去 Loader 并利用前向传感器抓球
 // 使用你的 M10 数据点 (19.4, 30.8)
 void goToLoaderAndGrab() {
     // 1. 降 Lift
-    lift_to(0);
+    lift_to(-100);
 
     // 2. 粗定位到 M10 记录的位置
     chassis.moveToPoint(62.7, 11.4, 2500, {.forwards = false, .maxSpeed = 40});
     chassis.waitUntilDone();
-    chassis.turnToHeading(180, 1000);
+    chassis.turnToHeading(180, 1000, {.maxSpeed = 60});
     chassis.waitUntilDone();
     
     // 3. 用传感器微调靠近 Loader
@@ -155,7 +156,6 @@ void goToLoaderAndGrab() {
     
     // 4. 物理重置坐标 (防止后续累积误差)
     // 假设 Loader 前固定坐标，可根据实际情况微调 y 值
-    chassis.setPose(62.7, 0, 180); 
     pros::delay(200);
     
     closeClaw();
@@ -169,6 +169,7 @@ void autonomous() {
     chassis.setPose(0, 0, 0); 
     liftL.tare_position();
     liftR.tare_position();
+    liftM.tare_position();
 
     // Step 1: Toggle to red
     chassis.tank(40, 40); pros::delay(500);       
@@ -180,14 +181,14 @@ void autonomous() {
     pros::delay(200);
 
     piston_clamp.set_value(false); // 夹紧预装
-    lift_to(250);
+    lift_to(300);
 
     // Step 2: Score preload (使用 M5/M6)
     chassis.moveToPoint(0, 12, 1500);
     chassis.turnToHeading(92.3, 1000);
-    chassis.moveToPoint(16.7, 12, 1500,{.maxSpeed = 60});
+    chassis.moveToPoint(17.5, 12, 1500,{.maxSpeed = 60});
     chassis.waitUntilDone();
-    lift_to(0);
+    lift_to(-100);
     pros::delay(250);
     openClaw();
 
@@ -195,7 +196,7 @@ void autonomous() {
     // Step 3: Grab pin/cup on (2,2) (使用 M10)
     // 退回到 (0,13)
     chassis.moveToPoint(0, 12, 1000, {.forwards = false}); // 退后
-    lift_to(0);
+    lift_to(-100);
     chassis.turnToPoint(19.5, 30.0, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(19.5, 30.0, 2000, {.maxSpeed = 40});
     chassis.waitUntilDone();
@@ -210,9 +211,10 @@ void autonomous() {
     chassis.turnToHeading(180, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(24.5, 20.1, 2000, {.maxSpeed = 60});
 	chassis.waitUntilDone();
+    lift_to(-100);
 	pros::delay(200);
 	openClaw();
-	lift_to(0); 
+    
 
 	// get field object #2
 	chassis.moveToPoint(24.5, 36.5, 1000, {.forwards=false});
@@ -229,15 +231,17 @@ void autonomous() {
 	chassis.turnToHeading(270, 1000, {.maxSpeed = 60});
 	chassis.moveToPoint(32.7, 11.4, 1000, {.maxSpeed=60});
 	chassis.waitUntilDone();
+    lift_to(700);
 	pros::delay(200);
-	lift_to(700);
 	openClaw();
+    pros::delay(200);
+    chassis.setPose(32.7, 11.4, 270);
 
     // Step 5-6: Matchload on (1,2) twice 
     // 使用测得 M10 去拿球，M11 去得分
     for (int i = 1; i <= 2; i++) {
 
-        int scoring_height_deg = 1200 + 600*i;
+        int scoring_height_deg = 1200 + 300*i;
 
         goToLoaderAndGrab(); // 去 M10
         
@@ -245,11 +249,13 @@ void autonomous() {
         chassis.moveToPoint(62.7, 11.4, 1000, {.forwards = false, .maxSpeed=60});
         lift_to(scoring_height_deg);
         chassis.turnToHeading(270, 1000);
-        chassis.moveToPoint(32.7, 11.4, 2500, {.maxSpeed=60}); // 退回 M10
+        chassis.moveToPoint(32.7, 11.4, 2000, {.maxSpeed=60}); // 退回 M10
         chassis.waitUntilDone();
         pros::delay(200);
         lift_to(scoring_height_deg - 500);
+        pros::delay(200);
         openClaw();
+        pros::delay(200);
     }
 
     /*// Step 7-11: Do same for goal (2,1) (x5)
