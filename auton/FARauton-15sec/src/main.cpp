@@ -159,7 +159,7 @@ void autonomous() {
     // Step 2: Score preload (使用 M5/M6)
     chassis.moveToPoint(0, 12, 1500);
     chassis.turnToHeading(92.3, 1000);
-    chassis.moveToPoint(-17.5, 12, 1500,{.maxSpeed = 60});
+    chassis.moveToPoint(17.5, 12, 1500,{.maxSpeed = 60});
     chassis.waitUntilDone();
     lift_to(-50);
     pros::delay(500);
@@ -170,11 +170,11 @@ void autonomous() {
 
     // Step 3: Grab pin/cup on (2,2) (使用 M10)
     // 退回到 (0,13)
-    chassis.moveToPoint(0, 11.5, 1000, {.forwards = false}); // 退后
+    chassis.moveToPoint(0, 12.4, 1000, {.forwards = false}); // 退后
     lift_to(-50);
-    chassis.turnToPoint(-20, 32, 1000, {.maxSpeed = 60}); //EVIL
+    chassis.turnToPoint(19.5, 31.5, 1000, {.maxSpeed = 60}); //EVIL
     chassis.waitUntilDone();
-    chassis.moveToPoint(-20, 32, 1500, {.maxSpeed = 50});
+    chassis.moveToPoint(19.5, 31.5, 1500, {.maxSpeed = 50});
     chassis.waitUntilDone();
     closeClaw();
     // 这里可以加前向传感器对准（因为 DistF=19mm 非常近）
@@ -182,36 +182,37 @@ void autonomous() {
     lift_to(600); // 升起一点，准备移动
 
     // Score the pin (使用 M8/M9)
-    chassis.moveToPoint(-24.5, 36.5, 2000);
-    chassis.turnToPoint(-24.5, 18, 1000, {.maxSpeed = 60});
-    chassis.moveToPoint(-24.5, 18, 2000, {.maxSpeed = 60});
+    chassis.moveToPoint(23.5, 36.5, 2000);
+    chassis.turnToPoint(23.5, 17.5, 1000, {.maxSpeed = 60});
+    chassis.moveToPoint(23.5, 17.5, 2000, {.maxSpeed = 60});
 	chassis.waitUntilDone();
-    lift_to(300);
-	pros::delay(200);
+    lift_to(-50);
+	pros::delay(500);
 	openClaw();
     pros::delay(200);
-    lift_to(-50);
     
 
 
 
+
+    
 	/*// get field object #2
-	chassis.moveToPoint(-24.5, 36.5, 1000, {.forwards=false});
-	chassis.turnToPoint(-42, 18.3, 1000, {.maxSpeed=60}); //evil
-	chassis.moveToPoint(-42, 18.3, 2000, {.maxSpeed=50});
+	chassis.moveToPoint(chassis.getPose().x, 36.5, 1000, {.forwards=false});
+	chassis.turnToPoint(41.5, 18.3, 1000, {.maxSpeed=60}); //evil
+	chassis.moveToPoint(41.5, 18.3, 2000, {.maxSpeed=50});
 	chassis.waitUntilDone();
 	pros::delay(200);
 	closeClaw();
 	pros::delay(200);
-	lift_to(1400);
+	lift_to(1200);
 
 	// score field object #2
-	chassis.moveToPoint(-48.4, 12.4, 2000);
+	chassis.moveToPoint(48.4, 12.4, 2000);
 	chassis.turnToHeading(270, 1000, {.maxSpeed = 60});
-	chassis.moveToPoint(-31, 12.4, 1500, {.maxSpeed=60});
+	chassis.moveToPoint(29.5, 12.4, 2500, {.maxSpeed=60});
 	chassis.waitUntilDone();
-    lift_to(700);
-	pros::delay(200);
+    lift_to(-50);
+	pros::delay(500);
     // chassis.setPose(32, 11.4, 270);
 	openClaw();
     pros::delay(200);
