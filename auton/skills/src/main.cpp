@@ -143,11 +143,11 @@ void goToLoaderAndGrab() {
     // 2. 粗定位到 M10 记录的位置
     chassis.moveToPoint(62.7, 11.4, 2500, {.forwards = false, .maxSpeed = 70});
     chassis.waitUntilDone();
-    chassis.turnToPoint(62.7, -3, 1000, {.maxSpeed = 60}); 
+    chassis.turnToHeading(180, 1000, {.maxSpeed = 60}); 
     chassis.waitUntilDone();
     
     // 3. 用传感器微调靠近 Loader
-    chassis.moveToPoint(62.7, -3, 1500, {.maxSpeed = 80});
+    chassis.moveToPoint(chassis.getPose().x, -3, 1500, {.maxSpeed = 80});
     /*
     while (pros::millis() - start_time < 1000) {
         int d = dist_front.get();
@@ -195,15 +195,16 @@ void autonomous() {
     pros::delay(500);
     //chassis.setPose(17.5, 12, 92.3);
     openClaw();
+    pros::delay(500);
 
 
     // Step 3: Grab pin/cup on (2,2) (使用 M10)
     // 退回到 (0,13)
     chassis.moveToPoint(0, 11.5, 1000, {.forwards = false}); // 退后
     lift_to(-50);
-    chassis.turnToPoint(19.5, 30.4, 1000, {.maxSpeed = 60});
+    chassis.turnToPoint(20.5, 32.5, 1000, {.maxSpeed = 60}); //EVIL
     chassis.waitUntilDone();
-    chassis.moveToPoint(19.5, 30.4, 2000, {.maxSpeed = 50});
+    chassis.moveToPoint(20.5, 32.5, 1500, {.maxSpeed = 50});
     chassis.waitUntilDone();
     closeClaw();
     // 这里可以加前向传感器对准（因为 DistF=19mm 非常近）
@@ -215,17 +216,16 @@ void autonomous() {
     chassis.turnToPoint(24.5, 18, 1000, {.maxSpeed = 60});
     chassis.moveToPoint(24.5, 18, 2000, {.maxSpeed = 60});
 	chassis.waitUntilDone();
-    lift_to(300);
-	pros::delay(200);
+    lift_to(-50);
+	pros::delay(500);
 	openClaw();
     pros::delay(200);
-    lift_to(-50);
     
 
 	// get field object #2
 	chassis.moveToPoint(24.5, 36.5, 1000, {.forwards=false});
-	chassis.turnToPoint(43, 18.8, 1000, {.maxSpeed=60}); //evil
-	chassis.moveToPoint(43, 18.8, 2000, {.maxSpeed=50});
+	chassis.turnToPoint(42, 18.3, 1000, {.maxSpeed=60}); //evil
+	chassis.moveToPoint(42, 18.3, 2000, {.maxSpeed=50});
 	chassis.waitUntilDone();
 	pros::delay(200);
 	closeClaw();
@@ -233,28 +233,26 @@ void autonomous() {
 	lift_to(1200);
 
 	// score field object #2
-	chassis.moveToPoint(48.4, 11.4, 2000);
+	chassis.moveToPoint(48.4, 12.4, 2000);
 	chassis.turnToHeading(270, 1000, {.maxSpeed = 60});
-	chassis.moveToPoint(32, 11.4, 1000, {.maxSpeed=60});
+	chassis.moveToPoint(31, 12.4, 1500, {.maxSpeed=60});
 	chassis.waitUntilDone();
-    lift_to(790);
-	pros::delay(200);
+    lift_to(-50);
+	pros::delay(500);
     // chassis.setPose(32, 11.4, 270);
 	openClaw();
     pros::delay(200);
-    lift_to(-50);
-
     // Step 5-6: Matchload on (1,2) twice 
     // 使用测得 M10 去拿球，M11 去得分
 
     goToLoaderAndGrab(); // 去 M10
         
     // 去 Goal 得分 (M11)
-    chassis.moveToPoint(62.7, 11.4, 1000, {.forwards = false, .maxSpeed=60});
-    lift_to(1600);
+    chassis.moveToPoint(62.7, 12.4, 1000, {.forwards = false, .maxSpeed=60});
+    lift_to(1200);
     //chassis.turnToHeading(270, 1000);
-    chassis.turnToPoint(32, 11.4, 2000);
-    chassis.moveToPoint(32, 11.4, 1000, {.maxSpeed=60}); // 退回 M10
+    chassis.turnToPoint(31, 12.4, 2000);
+    chassis.moveToPoint(31, 12.4, 1500, {.maxSpeed=60}); // 退回 M10
     chassis.waitUntilDone();
     pros::delay(400);
     // chassis.setPose(32, 11.4, 270);
@@ -266,14 +264,14 @@ void autonomous() {
     goToLoaderAndGrab(); // 去 M10
         
     // 去 Goal 得分 (M11)
-    chassis.moveToPoint(62.7, 11.4, 1000, {.forwards = false, .maxSpeed=60});
-    lift_to(2000);
+    chassis.moveToPoint(62.7, 12.4, 1000, {.forwards = false, .maxSpeed=60});
+    lift_to(1800);
     //chassis.turnToHeading(270, 1000);
-    chassis.turnToPoint(32, 11.4, 2000);
-    chassis.moveToPoint(32, 11.4, 1000, {.maxSpeed=60}); // 退回 M10
+    chassis.turnToPoint(31, 12.4, 2000);
+    chassis.moveToPoint(31, 12.4, 1500, {.maxSpeed=60}); // 退回 M10
     chassis.waitUntilDone();
     pros::delay(400);
-    lift_to(1700);
+    lift_to(1300);
     pros::delay(200);
     // chassis.setPose(32, 11.4, 270);
     openClaw();
