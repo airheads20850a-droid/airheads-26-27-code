@@ -97,7 +97,7 @@ void initialize() {
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta);
 			pros::lcd::print(3, "Average Lift Position: %f", (liftL.get_position() + liftR.get_position()) / 2);
 			pros::lcd::print(4, "Drivetrain Temp: %f", (left_motors.get_temperature()+right_motors.get_temperature())/2);
-			pros::lcd::print(5, 	"Lift Temp: %f", (liftL.get_temperature()+liftR.get_temperature())/2);
+			pros::lcd::print(5, 	"Lift Temp: %f", (liftL.get_temperature()+liftR.get_temperature()+liftM.get_temperature())/3);
 			pros::delay(50);
 			
 		}
@@ -147,7 +147,7 @@ void goToLoaderAndGrab() {
     chassis.waitUntilDone();
     
     // 3. 用传感器微调靠近 Loader
-    chassis.moveToPoint(chassis.getPose().x, -2.5, 1500, {.maxSpeed = 80});
+    chassis.moveToPoint(chassis.getPose().x, -3.5, 1500, {.maxSpeed = 80});
     /*
     while (pros::millis() - start_time < 1000) {
         int d = dist_front.get();
@@ -161,7 +161,9 @@ void goToLoaderAndGrab() {
     pros::delay(200);
     
     closeClaw();
+    chassis.setPose(chassis.getPose().x, 0, 180); 
     pros::delay(200);
+    
 }
 
 // ==========================================
@@ -187,9 +189,9 @@ void autonomous() {
     lift_to(250);
 
     // Step 2: Score preload (使用 M5/M6)
-    chassis.moveToPoint(0, 12, 1500);
+    chassis.moveToPoint(0, 12.2, 1500);
     chassis.turnToHeading(92.3, 1000);
-    chassis.moveToPoint(17.5, 12, 1500,{.maxSpeed = 60});
+    chassis.moveToPoint(17.5, 12.2, 1500,{.maxSpeed = 60});
     chassis.waitUntilDone();
     lift_to(-50);
     pros::delay(500);
@@ -202,9 +204,9 @@ void autonomous() {
     // 退回到 (0,13)
     chassis.moveToPoint(0, 12.4, 1000, {.forwards = false}); // 退后
     lift_to(-50);
-    chassis.turnToPoint(19.5, 31.5, 1000, {.maxSpeed = 60}); //EVIL
+    chassis.turnToPoint(19.8, 31.8, 1000, {.maxSpeed = 60}); //EVIL
     chassis.waitUntilDone();
-    chassis.moveToPoint(19.5, 31.5, 1500, {.maxSpeed = 50});
+    chassis.moveToPoint(19.8, 31.8, 1500, {.maxSpeed = 50});
     chassis.waitUntilDone();
     closeClaw();
     // 这里可以加前向传感器对准（因为 DistF=19mm 非常近）
@@ -213,8 +215,8 @@ void autonomous() {
 
     // Score the pin (使用 M8/M9)
     chassis.moveToPoint(23.5, 36.5, 2000);
-    chassis.turnToPoint(23.5, 17.5, 1000, {.maxSpeed = 60});
-    chassis.moveToPoint(23.5, 17.5, 2000, {.maxSpeed = 60});
+    chassis.turnToPoint(23.5, 17, 1000, {.maxSpeed = 60});
+    chassis.moveToPoint(23.5, 17, 2500, {.maxSpeed = 60});
 	chassis.waitUntilDone();
     lift_to(-50);
 	pros::delay(500);
@@ -224,8 +226,8 @@ void autonomous() {
 
 	// get field object #2
 	chassis.moveToPoint(chassis.getPose().x, 36.5, 1000, {.forwards=false});
-	chassis.turnToPoint(41.5, 18.3, 1000, {.maxSpeed=60}); //evil
-	chassis.moveToPoint(41.5, 18.3, 2000, {.maxSpeed=50});
+	chassis.turnToPoint(41.8, 18.6, 1000, {.maxSpeed=60}); //evil
+	chassis.moveToPoint(41.8, 18.6, 2000, {.maxSpeed=50});
 	chassis.waitUntilDone();
 	pros::delay(200);
 	closeClaw();
@@ -252,6 +254,8 @@ void autonomous() {
     lift_to(1400);
     //chassis.turnToHeading(270, 1000);
     chassis.turnToPoint(29.5, 12.4, 2000);
+    chassis.waitUntilDone();
+    chassis.setPose(62.7, 12.4, -90); 
     chassis.moveToPoint(29.5, 12.4, 2500, {.maxSpeed=60}); // 退回 M10
     chassis.waitUntilDone();
     pros::delay(400);
@@ -268,6 +272,8 @@ void autonomous() {
     lift_to(1800);
     //chassis.turnToHeading(270, 1000);
     chassis.turnToPoint(29.5, 12.4, 2000);
+    chassis.waitUntilDone();
+    chassis.setPose(62.7, 12.4, -90); 
     chassis.moveToPoint(29.5, 12.4, 2500, {.maxSpeed=60}); // 退回 M10
     chassis.waitUntilDone();
     pros::delay(400);
@@ -278,7 +284,7 @@ void autonomous() {
     pros::delay(200);
 
     lift_to(-50);
-    //chassis.moveToPoint(0, 60, 2000, {.forwards = false});
+    chassis.moveToPoint(0, 60, 2000, {.forwards = false});
 
     
 

@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Loader1+2",
+    "project_name": "TEST",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -635,8 +635,8 @@
       }
     },
     "upload_options": {
-      "description": "scores preload & 1 cuppin",
-      "slot": 3
+      "description": "for skil",
+      "slot": 7
     },
     "use_early_access": false
   }
