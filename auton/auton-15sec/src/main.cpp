@@ -71,6 +71,7 @@ void drive(void* param) {
 
 void mechanism_control(void* param) {
     bool clamp_state = true; 
+    bool ignoreFirst = true;
     bool last_R1 = false;
     uint32_t last_R1_time = 0;
     bool macroingLift = false;
@@ -116,8 +117,12 @@ void mechanism_control(void* param) {
             
             // matchloading
             if (clamp_state == false && avgLiftPos < 300) {
-                macroingLift = true;
-                targetLiftPos = liftL.get_position()+200;
+                if (ignoreFirst) {
+                    ignoreFirst = false;
+                } else {
+                    macroingLift = true;
+                    targetLiftPos = liftL.get_position()+200;
+                }
             }
 
             last_R1_time = now; 
@@ -199,7 +204,7 @@ void autonomous() {
     //left_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     //right_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
-    chassis.moveToPoint(0, 48, 10000);
+    chassis.moveToPoint(poseB, 10000);
 
     /*
     left_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
