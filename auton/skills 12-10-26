@@ -182,24 +182,29 @@ void closeClaw() {
 
 void swingCalibrate() {
     int chunk = 20;
+    int MAX_COUNT = 3;
     double delta = 0.5;
     int d = dist_front.get();
+    int c = 0;
     while (true) {
         chassis.tank(chunk, -chunk); pros::delay(10);
-        if (dist_front.get() > d * (1 + delta)) break;
+        if (dist_front.get() > d * (1 + delta)) c++;
+        if (c > MAX_COUNT) break;
         d = fmin(d, dist_front.get());
     }
     chassis.tank(0, 0); 
-    chassis.tank(-chunk, chunk); pros::delay(150); 
+    chassis.tank(-chunk, chunk); pros::delay(300); 
     chassis.tank(0, 0); 
     d = dist_front.get();
+    c = 0;
     while (true) {
         chassis.tank(-chunk, chunk); pros::delay(10); 
-        if (dist_front.get() > d * (1 + delta)) break;
+        if (dist_front.get() > d * (1 + delta)) c++;
+        if (c > MAX_COUNT) break;
         d = fmin(d, dist_front.get());
     }
     chassis.tank(0, 0); 
-    chassis.tank(chunk, -chunk); pros::delay(150); 
+    chassis.tank(chunk, -chunk); pros::delay(300); 
     chassis.tank(0, 0); 
 }
 
@@ -226,7 +231,7 @@ void autonomous() {
 
     // Step 2: Toggle to red
     chassis.tank(40, 40); pros::delay(350);  // ordering
-    chassis.tank(-70, -70); pros::delay(300); 
+    chassis.tank(-70, -70); pros::delay(350); 
     chassis.tank(40, 40); pros::delay(350); 
     chassis.tank(-70, -70); pros::delay(350);
     chassis.tank(0, 0); 
@@ -264,6 +269,7 @@ void autonomous() {
     chassis.waitUntilDone();
 
     swingCalibrate();
+
     while (dist_front.get() > 70) {
         chassis.tank(20, 20);
     }
@@ -276,15 +282,15 @@ void autonomous() {
     chassis.tank(80, 80); pros::delay(100); 
     chassis.tank(0, 0);
     chassis.turnToPoint(30, 15.5, 1500, {.maxSpeed = 60});
-    chassis.moveToPoint(30, 15.5, 1000, {.maxSpeed = 60});
+    chassis.moveToPoint(30, 15.5, 1000);
     chassis.waitUntilDone();
     lift_to(400);
     openClaw(); pros::delay(300);
     chassis.waitUntilDone();
 
     // Step 4: Move to cone 3
-    chassis.moveToPoint(29, 35, 1300, {.forwards = false});
-    chassis.turnToPoint(48, 18, 1300);
+    chassis.moveToPoint(35, 35, 1000, {.forwards = false});
+    chassis.turnToPoint(53, 18, 1500);
     lift_to(25);
     chassis.waitUntilDone();
     while (dist_front.get() > 300) {
@@ -294,6 +300,7 @@ void autonomous() {
     chassis.waitUntilDone();
 
     swingCalibrate();
+    
     while (dist_front.get() > 70) {
         chassis.tank(20, 20);
     }
