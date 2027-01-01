@@ -71,10 +71,11 @@ void drive(void* param) {
 void mechanism_control(void* param) {
     bool clamp_state = true; 
     bool ignoreFirst = true;
+    bool ignoreWithX = false;
     bool last_R1 = false;
     uint32_t last_R1_time = 0;
     bool macroingLift = false;
-    int avgLiftPos = 0;
+    float avgLiftPos = 0;
     int targetLiftPos = 0;
 
     liftL.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -86,18 +87,16 @@ void mechanism_control(void* param) {
         avgLiftPos = (liftL.get_position()+liftR.get_position()+liftM.get_position())/3;
 
         // cascade go up
-        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+        if (avgLiftPos < 2600 && master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             lift_move(127);
 
         // cascade go down
-        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2) && avgLiftPos > 0) {
+        } else if (avgLiftPos > 0 && master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
             lift_move(-127);
 
         } else {
-            // wonder if this would work with a while if we kept movement, claw, and cascade as seperate threads
             if (macroingLift) {
-                float curPos = (liftL.get_position() + liftR.get_position())/2;
-                if (curPos < targetLiftPos) {
+                if (avgLiftPos < targetLiftPos) {
                     lift_move(127);
                 } else {
                     macroingLift = false;
@@ -115,12 +114,12 @@ void mechanism_control(void* param) {
             piston_clamp.set_value(clamp_state);
             
             // matchloading
-            if (clamp_state == false && avgLiftPos < 300) {
+            if (!ignoreWithX && !clamp_state && avgLiftPos < 300) {
                 if (ignoreFirst) {
                     ignoreFirst = false;
                 } else {
                     macroingLift = true;
-                    targetLiftPos = liftL.get_position()+200;
+                    targetLiftPos = liftL.get_position()+100;
                 }
             }
 
@@ -129,6 +128,8 @@ void mechanism_control(void* param) {
         last_R1 = current_R1;
 
         pros::delay(20);
+
+        //if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1))
     }
 }
 
@@ -196,8 +197,8 @@ void goToLoaderAndGrab() {
 
     uint32_t startTime = pros::millis();
     // timeout of one second
-    while (pros::millis() - startTime < 2500 && dist_front.get() > 30) {
-        chassis.tank(40, 40);
+    while (pros::millis() - startTime < 1500 && dist_front.get() > 100) {
+        chassis.tank(55, 55);
         pros::delay(20);
     }
     
@@ -208,7 +209,7 @@ void goToLoaderAndGrab() {
 
     pros::delay(1000);
     closeClaw();
-    pros::delay(200);
+    pros::delay(500);
     lift_to(100);
 }
 
@@ -217,6 +218,8 @@ void goToLoaderAndGrab() {
 // ==========================================
 
 void autonomous() {
+
+    int max_dist = 110;
 
     chassis.setPose(0, 0, 0); 
     liftL.tare_position();
@@ -254,8 +257,9 @@ void autonomous() {
     chassis.moveToPoint(0, 15.5, 1000, {.forwards = false});
     chassis.turnToPoint(18, 35, 800);
     chassis.waitUntilDone();
-    while (dist_front.get() > 70) {
-        chassis.tank(40, 40);
+    uint32_t startTime = pros::millis();
+    while (pros::millis() - startTime < 1000 && dist_front.get() > max_dist) {
+        chassis.tank(55, 55);
         pros::delay(20);
     }
     chassis.tank(0, 0);
@@ -263,7 +267,7 @@ void autonomous() {
     
     //pros::delay(100);
     closeClaw(); pros::delay(200);
-    chassis.moveToPoint(30, 35, 1000);
+    chassis.moveToPoint(30, 35, 800);
     lift_to(600);
 
     // Step 3: Score pin 2
@@ -276,45 +280,48 @@ void autonomous() {
 
 
     // Step 4: Move to pin 3
-    chassis.moveToPoint(30, 35, 1000, {.forwards = false});
+    chassis.moveToPoint(30, 35, 800, {.forwards = false});
     chassis.turnToPoint(51.4, 21, 800);
     lift_to(-50);
     chassis.waitUntilDone();
-    while (dist_front.get() > 70) {
-        chassis.tank(40, 40);
+    startTime = pros::millis();
+    while (pros::millis() - startTime < 1500 && dist_front.get() > max_dist) {
+        chassis.tank(55, 55);
         pros::delay(20);
     }
     chassis.tank(0, 0);
     chassis.waitUntilDone();
     
     //pros::delay(100);
-    closeClaw(); pros::delay(200);
+    closeClaw(); pros::delay(300);
     lift_to(1200);
 
     // Step 5: Score pin 3
     //chassis.moveToPoint(37, 11, 800);
-    chassis.turnToPoint(30, 11, 800);
-    chassis.moveToPoint(30, 11, 800, {.maxSpeed = 60});
+    chassis.turnToPoint(29.5, 11, 800);
+    chassis.moveToPoint(32.5, 11, 800, {.maxSpeed = 50});
     chassis.waitUntilDone();
+    chassis.moveToPoint(29.5, 11, 800, {.maxSpeed = 20});
     lift_to(400);
+    chassis.setPose(29.5, 11, -90);
     openClaw(); pros::delay(300);
-    chassis.waitUntilDone();
 
 
     // Step 6: Matchload twice
     //**definitely make more methods
     for (int i = 0; i < 2; i++) {
-        chassis.moveToPoint(68.8, 12.4, 1000, {.forwards = false, .maxSpeed=60});
+        chassis.moveToPoint(68.8, 11, 1000, {.forwards = false, .maxSpeed=60});
         chassis.turnToHeading(180, 800);
         goToLoaderAndGrab();
-        chassis.moveToPoint(68.8, 12.4, 1000, {.forwards = false, .maxSpeed=60});
+        chassis.moveToPoint(68.8, 11, 1500, {.forwards = false, .maxSpeed=60});
         chassis.waitUntilDone();
 
         lift_to(1400+400*i);
-        chassis.turnToPoint(30, 11, 800);
-        chassis.moveToPoint(30, 11, 1000, {.maxSpeed = 60});
+        chassis.turnToPoint(29.5, 11, 800);
+        chassis.moveToPoint(29.5, 11, 1200, {.maxSpeed = 60});
         chassis.waitUntilDone();
         lift_to(750+400*i);
+        chassis.setPose(29.5, 11, -90);
         openClaw(); pros::delay(300);
         chassis.waitUntilDone();
     }
@@ -335,6 +342,7 @@ void autonomous() {
         chassis.moveToPoint(47.5, 54, 2000, {.maxSpeed = 60});
         chassis.waitUntilDone();
         lift_to(-50+400*i);
+        chassis.setPose(47.5, 54, -90);
         openClaw(); pros::delay(300);
         chassis.waitUntilDone();
     }
