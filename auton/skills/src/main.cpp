@@ -211,6 +211,7 @@ void goToLoaderAndGrab() {
     closeClaw();
     pros::delay(500);
     lift_to(100);
+    pros::delay(100);
 }
 
 // ==========================================
@@ -219,7 +220,7 @@ void goToLoaderAndGrab() {
 
 void autonomous() {
 
-    int max_dist = 110;
+    int max_dist = 130;
 
     chassis.setPose(0, 0, 0); 
     liftL.tare_position();
@@ -236,7 +237,7 @@ void autonomous() {
     chassis.tank(40, 40); pros::delay(400); 
     chassis.tank(-70, -70); pros::delay(350);
     chassis.tank(0, 0); 
-    chassis.setPose(0, 0, 0);
+    chassis.setPose(0, 0, chassis.getPose().theta);
 
     lift_to(200);
 
@@ -248,17 +249,17 @@ void autonomous() {
     chassis.waitUntilDone();
     lift_to(-50);
     pros::delay(200);
-    chassis.setPose(22.4, 15.5, 90);
+    chassis.setPose(22.4, 15.5, chassis.getPose().theta);
     openClaw();
     pros::delay(300);
 
 
     // Step 2: Move to pin 2
     chassis.moveToPoint(0, 15.5, 1000, {.forwards = false});
-    chassis.turnToPoint(18, 35, 800);
+    chassis.turnToPoint(22.7, 37, 800);
     chassis.waitUntilDone();
     uint32_t startTime = pros::millis();
-    while (pros::millis() - startTime < 1000 && dist_front.get() > max_dist) {
+    while (pros::millis() - startTime < 1000 && dist_front.get() > max_dist+10) {
         chassis.tank(55, 55);
         pros::delay(20);
     }
@@ -267,12 +268,12 @@ void autonomous() {
     
     //pros::delay(100);
     closeClaw(); pros::delay(200);
-    chassis.moveToPoint(30, 35, 800);
+    chassis.moveToPoint(30, 37, 800);
     lift_to(600);
 
     // Step 3: Score pin 2
     chassis.turnToPoint(30, 15.5, 800);
-    chassis.moveToPoint(30, 15.5, 1000, {.maxSpeed = 70});
+    chassis.moveToPoint(30, 14, 800, {.maxSpeed = 50});
     chassis.waitUntilDone();
     lift_to(400);
     openClaw(); pros::delay(300);
@@ -281,7 +282,7 @@ void autonomous() {
 
     // Step 4: Move to pin 3
     chassis.moveToPoint(30, 35, 800, {.forwards = false});
-    chassis.turnToPoint(51.4, 21, 800);
+    chassis.turnToPoint(51.1, 19.3, 800);
     lift_to(-50);
     chassis.waitUntilDone();
     startTime = pros::millis();
@@ -298,54 +299,72 @@ void autonomous() {
 
     // Step 5: Score pin 3
     //chassis.moveToPoint(37, 11, 800);
-    chassis.turnToPoint(29.5, 11, 800);
-    chassis.moveToPoint(32.5, 11, 800, {.maxSpeed = 50});
+    chassis.turnToPoint(32.5, 11, 800);
+    chassis.moveToPoint(33.5, 11, 800, {.maxSpeed = 50});
     chassis.waitUntilDone();
-    chassis.moveToPoint(29.5, 11, 800, {.maxSpeed = 20});
+    chassis.moveToPoint(32.5, 11, 800, {.maxSpeed = 20});
     lift_to(400);
-    chassis.setPose(29.5, 11, -90);
+    chassis.setPose(32.5, 11, chassis.getPose().theta);
     openClaw(); pros::delay(300);
 
 
     // Step 6: Matchload twice
     //**definitely make more methods
-    for (int i = 0; i < 2; i++) {
-        chassis.moveToPoint(68.8, 11, 1000, {.forwards = false, .maxSpeed=60});
-        chassis.turnToHeading(180, 800);
+    for (int i = 1; i <= 2; i++) {
+        chassis.moveToPoint(71, 11, 1000, {.forwards = false, .maxSpeed=60});
+        chassis.turnToHeading(180, 1000);//chassis.turnToPoint(71, 0, 800);
         goToLoaderAndGrab();
-        chassis.moveToPoint(68.8, 11, 1500, {.forwards = false, .maxSpeed=60});
+        chassis.moveToPoint(71, 11, 1000, {.forwards = false, .maxSpeed=60});
         chassis.waitUntilDone();
 
         lift_to(1400+400*i);
         chassis.turnToPoint(29.5, 11, 800);
-        chassis.moveToPoint(29.5, 11, 1200, {.maxSpeed = 60});
+        chassis.moveToPoint(31.5, 11, 1000, {.maxSpeed = 50});
         chassis.waitUntilDone();
         lift_to(750+400*i);
-        chassis.setPose(29.5, 11, -90);
+        //chassis.setPose(29.5, 11, -90);
         openClaw(); pros::delay(300);
         chassis.waitUntilDone();
     }
 
 
     // Step 7: Matchload on other 
-    for (int i = 0; i < 5; i++) {
-        chassis.moveToPoint(68.8, 12.4, 1000, {.forwards = false, .maxSpeed=60});
-        chassis.turnToHeading(180, 800);
+    for (int i = 0; i < 3; i++) {
+        chassis.moveToPoint(71, 12.4, 1000, {.forwards = false, .maxSpeed=60});
+        chassis.turnToHeading(180, 1000); //chassis.turnToPoint(71, 0, 800);
         goToLoaderAndGrab();
-        chassis.moveToPoint(68.8, 12.4, 1000, {.forwards = false, .maxSpeed=60});
-        chassis.waitUntilDone();
+        chassis.moveToPoint(68, 12.4, 1000, {.forwards = false});
 
         lift_to(200+400*i);
+        chassis.moveToPoint(52, 21, 800, {.forwards = false, .minSpeed=60});
+        chassis.waitUntilDone();
 
         // may have to change path....chain movement...
-        chassis.turnToPoint(47.5, 54, 800); //**TENTATIVE MEASUREMENT
-        chassis.moveToPoint(47.5, 54, 2000, {.maxSpeed = 60});
+        chassis.turnToPoint(52, 34, 800);
+        chassis.moveToPoint(52, 34, 1000, {.maxSpeed = 50});
         chassis.waitUntilDone();
         lift_to(-50+400*i);
-        chassis.setPose(47.5, 54, -90);
+        //chassis.setPose(51, 34, -90);
         openClaw(); pros::delay(300);
         chassis.waitUntilDone();
     }
+
+    // toggle
+    chassis.moveToPoint(51, 16, 1000, {.forwards = false});
+    chassis.moveToPose(64.6, 34.8, 0, 1000);
+    chassis.moveToPoint(64, 67, 1000);
+    chassis.waitUntilDone();
+    chassis.turnToHeading(-90, 800);
+    chassis.waitUntilDone();
+
+    chassis.tank(-70, -70); pros::delay(300); 
+    chassis.tank(40, 40); pros::delay(400); 
+    chassis.tank(-70, -70); pros::delay(350);
+    chassis.tank(0, 0); 
+
+
+    // mid
+    chassis.moveToPoint(0, 72, 2000);
 
 }
 
